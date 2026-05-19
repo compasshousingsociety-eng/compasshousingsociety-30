@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Compass Housing Society | About Us</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Gantari Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Gantari:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* ---------- ROOT VARIABLES - Light Green Theme ---------- */
+    :root {
+      --light-green: #A3E4C0;
+      --light-green-dark: #7EC8A0;
+      --light-green-soft: #D5F5E3;
+      --fresh-green: #10B981;
+      --fresh-green-dark: #0B8A5E;
+      --fresh-green-soft: #D1FAE5;
+      --pure-black: #000000;
+      --pure-white: #FFFFFF;
+      --transition-base: all 0.25s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Gantari', sans-serif;
+      background-color: var(--pure-white);
+      color: var(--pure-black);
+      scroll-behavior: smooth;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* watermark logo - subtle */
+    body::after {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: url("Images/transparent-logo.jpeg");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 570px auto;
+      opacity: 0.08;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ---------- GLOBAL BUTTON STYLES ---------- */
+    .btn-custom {
+      font-family: 'Gantari', sans-serif;
+      font-weight: 600;
+      border-radius: 40px;
+      transition: var(--transition-base);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 28px;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .btn-green {
+      background-color: var(--fresh-green);
+      color: var(--pure-white);
+    }
+
+    .btn-green:hover {
+      background-color: var(--fresh-green-dark);
+      transform: translateY(-2px);
+      color: var(--pure-white);
+    }
+
+    /* ----- FIXED HEADER - Light Green ----- */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: var(--light-green);
+      transition: background-color 0.3s ease;
+    }
+
+    .navbar-custom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 12px 40px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: var(--pure-black);
+    }
+
+    .brand img {
+      width: 52px;
+      height: 52px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 2px solid var(--pure-black);
+      background: var(--pure-white);
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      flex: 1;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .nav-link-custom {
+      color: var(--pure-black);
+      font-weight: 600;
+      padding: 8px 0;
+      position: relative;
+      cursor: pointer;
+      font-size: 16px;
+      display: inline-block;
+    }
+
+    .nav-link-custom::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0%;
+      height: 2px;
+      background-color: var(--fresh-green);
+      transition: width 0.25s ease;
+    }
+
+    .nav-link-custom:hover::after {
+      width: 100%;
+    }
+
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-menu-custom {
+      position: absolute;
+      left: 0;
+      top: calc(100% + 8px);
+      background: var(--light-green);
+      border-radius: 16px;
+      min-width: 210px;
+      display: none;
+      padding: 8px 0;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      z-index: 110;
+    }
+
+    .dropdown-menu-custom li {
+      list-style: none;
+    }
+
+    .dropdown-menu-custom li a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 20px;
+      color: var(--pure-black);
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .dropdown-menu-custom li a i {
+      width: 20px;
+      font-size: 14px;
+      color: var(--fresh-green);
+    }
+
+    .dropdown-menu-custom li a:hover {
+      background: rgba(0, 0, 0, 0.08);
+      padding-left: 26px;
+      color: var(--fresh-green-dark);
+    }
+
+    .nav-item.dropdown.open > .dropdown-menu-custom {
+      display: block;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .btn-register {
+      background: var(--fresh-green);
+      color: var(--pure-white);
+      border: none;
+      padding: 8px 22px;
+      border-radius: 40px;
+      font-weight: 700;
+      font-family: 'Gantari', sans-serif;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .btn-register:hover {
+      background: var(--fresh-green-dark);
+      transform: scale(1.02);
+      color: var(--pure-white);
+    }
+
+    .mode-toggle {
+      background: rgba(0, 0, 0, 0.12);
+      border: none;
+      border-radius: 40px;
+      padding: 6px 14px;
+      cursor: pointer;
+      font-size: 18px;
+      color: var(--pure-black);
+      transition: 0.2s;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--pure-black);
+      font-size: 24px;
+      padding: 4px 12px;
+      border-radius: 8px;
+      color: var(--pure-black);
+      cursor: pointer;
+    }
+
+    .mobile-actions {
+      display: none;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .page-wrapper {
+      max-width: 1920px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--pure-white);
+      padding-top: 82px;
+      transition: background-color 0.3s ease;
+    }
+
+    /* About Hero Section */
+    .about-hero {
+      background: linear-gradient(135deg, var(--light-green) 0%, #C8F0DC 100%);
+      padding: 60px 20px 70px;
+      text-align: center;
+      transition: background 0.2s;
+    }
+
+    .about-hero h1 {
+      font-size: 52px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+      color: var(--pure-black);
+    }
+
+    .about-hero p {
+      font-size: 20px;
+      max-width: 800px;
+      margin: 0 auto;
+      opacity: 0.85;
+      color: var(--pure-black);
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    /* ALL headings in light mode are BLACK */
+    .section-title h2 {
+      font-size: 38px;
+      font-weight: 700;
+      color: var(--pure-black);
+    }
+
+    .section-title p {
+      color: var(--pure-black);
+      font-size: 18px;
+      opacity: 0.7;
+    }
+
+    /* Mission & Vision Cards */
+    .mission-card {
+      background: var(--pure-white);
+      border-radius: 28px;
+      padding: 40px 30px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      transition: var(--transition-base);
+      border: 1px solid var(--light-green-soft);
+      height: 100%;
+    }
+
+    .mission-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.12);
+      border-color: var(--light-green);
+    }
+
+    .mission-icon {
+      width: 80px;
+      height: 80px;
+      background: var(--light-green-soft);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+    }
+
+    .mission-icon i {
+      font-size: 38px;
+      color: var(--fresh-green);
+    }
+
+    .mission-card h3 {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--pure-black);
+    }
+
+    .mission-card p {
+      font-size: 16px;
+      line-height: 1.6;
+      opacity: 0.8;
+      color: var(--pure-black);
+    }
+
+    /* Story Section */
+    .story-section {
+      background-color: var(--light-green-soft);
+    }
+
+    .story-image {
+      border-radius: 28px;
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .story-content h3 {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: var(--pure-black);
+    }
+
+    .story-content p {
+      font-size: 17px;
+      line-height: 1.7;
+      margin-bottom: 20px;
+      opacity: 0.85;
+      color: var(--pure-black);
+    }
+
+    /* Team Cards */
+    .team-card {
+      background: var(--pure-white);
+      border-radius: 24px;
+      padding: 30px 20px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      transition: var(--transition-base);
+      border: 1px solid var(--light-green-soft);
+      height: 100%;
+    }
+
+    .team-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 30px rgba(0, 0, 0, 0.12);
+      border-color: var(--light-green);
+    }
+
+    .team-card img {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 20px;
+      border: 4px solid var(--fresh-green);
+    }
+
+    .team-card h4 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--pure-black);
+    }
+
+    .team-card .position {
+      color: var(--fresh-green);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .team-card .bio {
+      font-size: 14px;
+      opacity: 0.75;
+      margin-bottom: 16px;
+      color: var(--pure-black);
+    }
+
+    .team-social {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .team-social a {
+      width: 36px;
+      height: 36px;
+      background: var(--light-green-soft);
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.2s;
+      color: var(--fresh-green-dark);
+    }
+
+    .team-social a:hover {
+      background: var(--fresh-green);
+      color: var(--pure-white);
+      transform: translateY(-3px);
+    }
+
+    /* Values Section */
+    .value-card {
+      background: var(--pure-white);
+      border-radius: 20px;
+      padding: 30px 20px;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      transition: var(--transition-base);
+      border: 1px solid var(--light-green-soft);
+      height: 100%;
+    }
+
+    .value-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--light-green);
+    }
+
+    .value-card i {
+      font-size: 48px;
+      color: var(--fresh-green);
+      margin-bottom: 20px;
+    }
+
+    .value-card h4 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--pure-black);
+    }
+
+    .value-card p {
+      font-size: 14px;
+      opacity: 0.75;
+      color: var(--pure-black);
+    }
+
+    .about-cta {
+      background: var(--fresh-green);
+      border-radius: 32px;
+      padding: 50px 30px;
+    }
+
+    .about-cta h2 {
+      color: var(--pure-white);
+    }
+
+    .about-cta p {
+      color: var(--pure-white);
+    }
+
+    .stat-number {
+      font-size: 48px;
+      font-weight: 800;
+      color: var(--fresh-green);
+      line-height: 1;
+    }
+
+    /* FOOTER - Light Green (exactly like index - NO hover effects on footer links) */
+    .site-footer {
+      background: var(--light-green);
+      color: var(--pure-black);
+      padding: 48px 0 24px;
+      margin-top: 40px;
+    }
+
+    .footer-content {
+      max-width: 1300px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 40px;
+      padding: 0 30px;
+    }
+
+    .footer-brand-text h3 {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: var(--pure-black);
+    }
+
+    .footer-brand-text p {
+      opacity: 0.8;
+      max-width: 280px;
+      color: var(--pure-black);
+    }
+
+    .footer-social-icons {
+      display: flex;
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .footer-social-icon {
+      background: rgba(0, 0, 0, 0.12);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.2s;
+      color: var(--pure-black);
+    }
+
+    .footer-social-icon:hover {
+      background: var(--fresh-green);
+      transform: translateY(-3px);
+      color: var(--pure-white);
+    }
+
+    .footer-column h4 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: var(--pure-black);
+    }
+
+    .footer-links {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-links li {
+      margin-bottom: 12px;
+    }
+
+    .footer-links li a {
+      color: rgba(0, 0, 0, 0.75);
+      transition: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* NO hover effect for footer links - exactly like index */
+    .footer-links li a:hover {
+      color: rgba(0, 0, 0, 0.75);
+      padding-left: 0;
+    }
+
+    .footer-links li a i {
+      width: 16px;
+      font-size: 12px;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 30px;
+      margin-top: 30px;
+      border-top: 1px solid rgba(0, 0, 0, 0.15);
+      font-size: 14px;
+      color: var(--pure-black);
+    }
+
+    .house-image-wrapper {
+      width: 100%;
+      height: 150px;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      border: 2px solid var(--fresh-green);
+    }
+    
+    .house-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    
+    .house-image:hover {
+      transform: scale(1.05);
+    }
+    
+    .house-caption {
+      margin-top: 12px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--pure-black);
+    }
+
+    /* ========== DARK MODE - ALL SECTIONS BLACK, ALL TEXT VISIBLE ========== */
+    body.dark-mode,
+    body.dark-mode .page-wrapper {
+      background-color: #000000 !important;
+    }
+
+    /* Make ALL sections black in dark mode */
+    body.dark-mode .about-hero,
+    body.dark-mode .story-section,
+    body.dark-mode section.py-5[style*="background-color"],
+    body.dark-mode section[class*="py-5"] {
+      background: #000000 !important;
+    }
+
+    body.dark-mode header,
+    body.dark-mode .site-footer {
+      background-color: #000000 !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    body.dark-mode .brand,
+    body.dark-mode .brand span,
+    body.dark-mode .nav-link-custom,
+    body.dark-mode .mode-toggle,
+    body.dark-mode .btn-register {
+      color: #ffffff !important;
+    }
+
+    body.dark-mode .brand img {
+      border-color: #ffffff;
+    }
+
+    body.dark-mode .dropdown-menu-custom {
+      background-color: #1a1a1a !important;
+      border-color: #333333;
+    }
+
+    body.dark-mode .dropdown-menu-custom li a {
+      color: #ffffff !important;
+    }
+
+    body.dark-mode .dropdown-menu-custom li a:hover {
+      background: #2a2a2a;
+      color: var(--light-green) !important;
+    }
+
+    body.dark-mode .mode-toggle {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    /* Hero dark mode */
+    body.dark-mode .about-hero {
+      border-bottom: 1px solid #2a2a2a;
+    }
+    body.dark-mode .about-hero h1,
+    body.dark-mode .about-hero p {
+      color: #ffffff !important;
+    }
+
+    /* Section titles dark mode - visible */
+    body.dark-mode .section-title h2 {
+      color: #ffffff !important;
+    }
+    body.dark-mode .section-title p {
+      color: #cccccc !important;
+    }
+
+    /* Cards dark mode */
+    body.dark-mode .mission-card,
+    body.dark-mode .value-card,
+    body.dark-mode .team-card {
+      background: #0c0c0c !important;
+      border-color: #2a5a3a !important;
+    }
+    body.dark-mode .mission-card p,
+    body.dark-mode .value-card p,
+    body.dark-mode .mission-card h3,
+    body.dark-mode .value-card h4,
+    body.dark-mode .team-card h4,
+    body.dark-mode .team-card .bio,
+    body.dark-mode .team-card .position {
+      color: #ffffff !important;
+    }
+    body.dark-mode .mission-icon {
+      background: #1a1a1a;
+    }
+    body.dark-mode .mission-icon i {
+      color: var(--light-green);
+    }
+    body.dark-mode .team-card .position {
+      color: var(--light-green) !important;
+    }
+
+    /* Story Section dark mode */
+    body.dark-mode .story-content p,
+    body.dark-mode .story-content h3 {
+      color: #ffffff !important;
+    }
+
+    /* Stats section dark mode */
+    body.dark-mode .stat-number {
+      color: var(--light-green);
+    }
+    body.dark-mode .stat-number + p,
+    body.dark-mode .fw-semibold {
+      color: #ffffff !important;
+    }
+
+    /* Team social dark mode */
+    body.dark-mode .team-social a {
+      background: #2a2a2a;
+      color: #ffffff;
+    }
+    body.dark-mode .team-social a:hover {
+      background: var(--fresh-green);
+      color: #000000;
+    }
+
+    /* CTA Section dark mode */
+    body.dark-mode .about-cta {
+      background: #1a3a2a !important;
+    }
+    body.dark-mode .about-cta h2,
+    body.dark-mode .about-cta p {
+      color: #ffffff !important;
+    }
+
+    /* Footer dark mode - NO hover effects */
+    body.dark-mode .footer-brand-text h3,
+    body.dark-mode .footer-brand-text p,
+    body.dark-mode .footer-column h4,
+    body.dark-mode .footer-links li a,
+    body.dark-mode .footer-bottom p,
+    body.dark-mode .house-caption {
+      color: #ffffff !important;
+    }
+    body.dark-mode .footer-links li a {
+      color: #dddddd !important;
+    }
+    body.dark-mode .footer-links li a:hover {
+      color: #dddddd !important;
+      padding-left: 0 !important;
+    }
+    body.dark-mode .footer-social-icon {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+    body.dark-mode .footer-social-icon:hover {
+      background: var(--fresh-green);
+      color: #000000;
+    }
+    body.dark-mode .footer-bottom {
+      border-top-color: rgba(255, 255, 255, 0.15);
+    }
+
+    /* Ensure ALL text is visible in dark mode */
+    body.dark-mode p, 
+    body.dark-mode h1, 
+    body.dark-mode h2, 
+    body.dark-mode h3, 
+    body.dark-mode h4, 
+    body.dark-mode h5,
+    body.dark-mode h6,
+    body.dark-mode li, 
+    body.dark-mode span,
+    body.dark-mode div:not(.brand):not(.dropdown-menu-custom) {
+      color: #ffffff !important;
+    }
+
+    /* Buttons dark mode */
+    body.dark-mode .btn-green {
+      background-color: var(--fresh-green);
+      color: #ffffff !important;
+    }
+    body.dark-mode .btn-green:hover {
+      background-color: var(--fresh-green-dark);
+    }
+
+    /* Responsive */
+    @media (max-width: 1030px) {
+      .navbar-custom {
+        padding: 10px 20px;
+      }
+      .nav-menu {
+        position: fixed;
+        top: 0;
+        right: -300px;
+        width: 280px;
+        height: 100vh;
+        background: var(--light-green);
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        padding: 80px 24px 30px;
+        transition: right 0.3s ease;
+        z-index: 1050;
+        box-shadow: -5px 0 25px rgba(0, 0, 0, 0.25);
+        gap: 16px;
+      }
+      body.dark-mode .nav-menu {
+        background: #000000 !important;
+      }
+      .nav-menu.nav-open {
+        right: 0;
+      }
+      .desktop-actions {
+        display: none;
+      }
+      .mobile-actions {
+        display: flex;
+      }
+      .menu-toggle {
+        display: inline-flex;
+      }
+      .dropdown-menu-custom {
+        position: static;
+        background: rgba(0, 0, 0, 0.08);
+        box-shadow: none;
+        padding-left: 20px;
+        margin-top: 8px;
+        width: 100%;
+      }
+      body.dark-mode .dropdown-menu-custom {
+        background: #1a1a1a !important;
+      }
+      .about-hero h1 {
+        font-size: 38px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .footer-content {
+        flex-direction: column;
+        text-align: center;
+      }
+      .footer-social-icons {
+        justify-content: center;
+      }
+      .footer-brand-text p {
+        margin: 0 auto;
+      }
+      .footer-links li a {
+        justify-content: center;
+      }
+      .about-hero h1 {
+        font-size: 32px;
+      }
+      .section-title h2 {
+        font-size: 30px;
+      }
+      .story-image {
+        height: 250px;
+        margin-bottom: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrapper">
+  <!-- HEADER - Light Green Theme -->
+  <header>
+    <nav class="navbar-custom">
+      <div class="brand">
+        <img src="Images/logo.jpeg" alt="Compass Housing Logo" onerror="this.src='https://placehold.co/60x60?text=CHS'">
+        <span>Compass Housing<br> Society</span>
+      </div>
+
+      <div class="mobile-actions">
+        <button class="mode-toggle" id="mobileModeToggle" aria-label="Toggle theme">🌙</button>
+        <a href="login.html"><button class="btn-register" type="button">Login</button></a>
+      </div>
+
+      <ul class="nav-menu">
+        <li class="nav-item"><a href="index.html" class="nav-link-custom">Home1</a></li>
+        <li class="nav-item"><a href="home2.html" class="nav-link-custom">Home2</a></li>
+        <li class="nav-item dropdown">
+          <span class="nav-link-custom">About Us ▼</span>
+          <ul class="dropdown-menu-custom">
+            <li><a href="aboutus.html"><i class="fas fa-users"></i> About Us</a></li>
+            <li><a href="additionalpage.html"><i class="fas fa-exclamation-triangle"></i> 404</a></li>
+            <li><a href="pricing.html"><i class="fas fa-tag"></i> Pricing</a></li>
+            <li><a href="commingsoon.html"><i class="fas fa-hourglass-half"></i> Coming Soon</a></li>
+          </ul>
+        </li>
+        <li class="nav-item dropdown">
+          <span class="nav-link-custom">Services ▼</span>
+          <ul class="dropdown-menu-custom">
+            <li><a href="services.html"><i class="fas fa-concierge-bell"></i> Service</a></li>
+            <li><a href="servicedetails.html"><i class="fas fa-info-circle"></i> Service Details</a></li>
+          </ul>
+        </li>
+        <li class="nav-item dropdown">
+          <span class="nav-link-custom">Blog ▼</span>
+          <ul class="dropdown-menu-custom">
+            <li><a href="blog.html"><i class="fas fa-blog"></i> Blog</a></li>
+            <li><a href="blogdetails.html"><i class="fas fa-newspaper"></i> Blog Details</a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a href="contactus.html" class="nav-link-custom">Contact Us</a></li>
+      </ul>
+
+      <div class="nav-actions desktop-actions">
+        <button class="mode-toggle" id="desktopModeToggle" aria-label="Toggle theme">🌙</button>
+        <a href="login.html"><button class="btn-register" type="button">Login</button></a>
+      </div>
+      <button class="menu-toggle" aria-label="Menu">☰</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- About Hero Section -->
+    <section class="about-hero">
+      <div class="container">
+        <h1>About Compass Housing Society</h1>
+        <p>We're not just real estate agents — we're your trusted partners in finding the place you'll call home. With integrity, innovation, and a client-first approach, we've helped thousands of families achieve their real estate dreams.</p>
+      </div>
+    </section>
+
+    <!-- Mission & Vision Section -->
+    <section class="container py-5">
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="mission-card">
+            <div class="mission-icon">
+              <i class="fas fa-bullseye"></i>
+            </div>
+            <h3>Our Mission</h3>
+            <p>To empower individuals and families by providing transparent, personalized, and innovative real estate solutions that turn property dreams into reality. We strive to make every transaction seamless, every relationship lasting, and every client feel like family.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="mission-card">
+            <div class="mission-icon">
+              <i class="fas fa-eye"></i>
+            </div>
+            <h3>Our Vision</h3>
+            <p>To become the most trusted and forward-thinking real estate society, setting new standards for integrity, technology, and community impact — creating spaces where lives flourish and investments grow.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Story Section -->
+    <section class="story-section py-5">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&h=600&fit=crop" alt="Compass Housing Team" class="story-image">
+          </div>
+          <div class="col-lg-6">
+            <div class="story-content">
+              <h3>Our Story</h3>
+              <p>Founded in 2012, Compass Housing Society began with a simple belief: buying or selling a home should be an exciting, empowering experience — not a stressful one. What started as a small team of passionate real estate professionals has grown into a full-service property consultancy with over 500 successful transactions and 1,200+ happy families.</p>
+              <p>Over the years, we've expanded our expertise to include residential sales, investment advisory, property management, and commercial leasing. But our core values remain unchanged: honesty, transparency, and a relentless commitment to our clients' success.</p>
+              <p>Today, Compass Housing Society stands as a beacon of trust in the real estate industry — blending local market knowledge with global best practices to deliver unparalleled results.</p>
+              <a href="contactus.html" class="btn-custom btn-green mt-3">Get in Touch <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Values Section -->
+    <section class="container py-5">
+      <div class="section-title">
+        <h2>Our Core Values</h2>
+        <p>The principles that guide everything we do</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-3 col-sm-6">
+          <div class="value-card">
+            <i class="fas fa-handshake"></i>
+            <h4>Integrity</h4>
+            <p>We lead with honesty and transparency in every deal.</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <div class="value-card">
+            <i class="fas fa-users"></i>
+            <h4>Client First</h4>
+            <p>Your goals and dreams are our top priority.</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <div class="value-card">
+            <i class="fas fa-chart-line"></i>
+            <h4>Innovation</h4>
+            <p>Leveraging technology for smarter solutions.</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <div class="value-card">
+            <i class="fas fa-heart"></i>
+            <h4>Community</h4>
+            <p>Building stronger neighborhoods, one home at a time.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Meet The Leadership Team -->
+    <section class="py-5" style="background-color: var(--light-green-soft);">
+      <div class="container">
+        <div class="section-title">
+          <h2>Meet Our Leadership</h2>
+          <p>Dedicated experts guiding your real estate journey</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-lg-3 col-md-6">
+            <div class="team-card">
+              <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Sarah Johnson">
+              <h4>Sarah Johnson</h4>
+              <div class="position">Founder & CEO</div>
+              <p class="bio">15+ years in real estate, passionate about creating lasting client relationships.</p>
+              <div class="team-social">
+                <a href="https://www.linkedin.com/"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://www.twitter.com/"><i class="fab fa-twitter"></i></a>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <div class="team-card">
+              <img src="https://randomuser.me/api/portraits/men/52.jpg" alt="David Chen">
+              <h4>David Chen</h4>
+              <div class="position">Head of Investments</div>
+              <p class="bio">Expert in portfolio strategy and wealth management through real estate.</p>
+              <div class="team-social">
+                <a href="https://www.linkedin.com/"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://www.twitter.com/"><i class="fab fa-twitter"></i></a>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <div class="team-card">
+              <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Maria Rodriguez">
+              <h4>Maria Rodriguez</h4>
+              <div class="position">Senior Broker</div>
+              <p class="bio">Award-winning negotiator with a 98% client satisfaction rate.</p>
+              <div class="team-social">
+                <a href="https://www.linkedin.com/"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://www.twitter.com/"><i class="fab fa-twitter"></i></a>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <div class="team-card">
+              <img src="https://randomuser.me/api/portraits/men/22.jpg" alt="James Wilson">
+              <h4>James Wilson</h4>
+              <div class="position">Property Manager</div>
+              <p class="bio">Ensuring seamless property operations and tenant satisfaction.</p>
+              <div class="team-social">
+                <a href="https://www.linkedin.com/"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://www.twitter.com/"><i class="fab fa-twitter"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="container py-5">
+      <div class="row text-center g-5">
+        <div class="col-md-3 col-6">
+          <div class="stat-number">500+</div>
+          <p class="fw-semibold">Properties Sold</p>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="stat-number">98%</div>
+          <p class="fw-semibold">Client Satisfaction</p>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="stat-number">12+</div>
+          <p class="fw-semibold">Years of Excellence</p>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="stat-number">24/7</div>
+          <p class="fw-semibold">Concierge Support</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call to Action -->
+    <div class="container my-5">
+      <div class="about-cta text-center p-5 rounded-4">
+        <h2 class="fw-bold">Ready to Start Your Journey?</h2>
+        <p class="mb-4 fs-5">Whether you're buying, selling, or investing — we're here to guide you every step of the way.</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER - Light Green Theme (NO hover effects on footer links - exactly like index) -->
+  <footer class="site-footer" id="contact">
+    <div class="footer-content">
+      <div class="footer-column footer-brand-column">
+        <div class="footer-brand-text">
+          <h3>Compass Housing Society</h3>
+          <p>Your compass in real estate — guiding you to properties that feel like home.</p>
+        </div>
+        <div class="footer-social-icons">
+          <a href="https://www.facebook.com/" class="footer-social-icon"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.twitter.com/" class="footer-social-icon"><i class="fab fa-twitter"></i></a>
+          <a href="https://www.instagram.com/" class="footer-social-icon"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.linkedin.com/" class="footer-social-icon"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div class="footer-column">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+          <li><a href="aboutus.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+          <li><a href="services.html"><i class="fas fa-chevron-right"></i> Services</a></li>
+          <li><a href="contactus.html"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Our Services</h4>
+        <ul class="footer-links">
+          <li><a href="servicedetails.html"><i class="fas fa-home"></i> Residential Sales</a></li>
+          <li><a href="servicedetails.html"><i class="fas fa-building"></i> Commercial Leasing</a></li>
+          <li><a href="servicedetails.html"><i class="fas fa-chart-line"></i> Investment Properties</a></li>
+          <li><a href="servicedetails.html"><i class="fas fa-search-dollar"></i> Property Valuation</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <div class="house-image-wrapper">
+          <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=400&h=300&fit=crop" alt="Modern Dream Home" class="house-image">
+        </div>
+        <p class="house-caption">Find Your Dream Home Today</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© Copyright Compass Housing Society 2025. All rights reserved.</p>
+    </div>
+  </footer>
+</div>
+
+<script>
+  (function() {
+    // Mobile menu toggle
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navMenu = document.querySelector(".nav-menu");
+    function closeMenu() { if (navMenu) navMenu.classList.remove("nav-open"); }
+    if (menuToggle && navMenu) {
+      menuToggle.addEventListener("click", (e) => {
+        e.stopPropagation();
+        navMenu.classList.toggle("nav-open");
+      });
+      document.addEventListener('click', function(event) {
+        if (window.innerWidth <= 1030 && navMenu.classList.contains('nav-open') &&
+            !navMenu.contains(event.target) && !menuToggle.contains(event.target)) {
+          closeMenu();
+        }
+      });
+    }
+
+    // Dropdown behavior
+    const dropdownTriggers = document.querySelectorAll(".nav-item.dropdown > .nav-link-custom");
+    
+    function closeAllDropdowns() {
+      document.querySelectorAll(".nav-item.dropdown.open").forEach(item => {
+        item.classList.remove("open");
+      });
+    }
+    
+    dropdownTriggers.forEach(trigger => {
+      trigger.addEventListener("click", function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        const parentLi = this.parentElement;
+        const isCurrentlyOpen = parentLi.classList.contains("open");
+        closeAllDropdowns();
+        if (!isCurrentlyOpen) {
+          parentLi.classList.add("open");
+        }
+      });
+    });
+    
+    document.addEventListener("click", function(event) {
+      let isClickInsideDropdown = false;
+      const dropdownItems = document.querySelectorAll(".nav-item.dropdown");
+      dropdownItems.forEach(dropdown => {
+        if (dropdown.contains(event.target)) {
+          isClickInsideDropdown = true;
+        }
+      });
+      if (!isClickInsideDropdown) {
+        closeAllDropdowns();
+      }
+    });
+    
+    document.addEventListener("keydown", function(event) {
+      if (event.key === "Escape") {
+        closeAllDropdowns();
+        closeMenu();
+      }
+    });
+
+    document.querySelectorAll(".nav-menu a").forEach(link => {
+      link.addEventListener("click", () => {
+        if (window.innerWidth <= 1030) closeMenu();
+        closeAllDropdowns();
+      });
+    });
+    
+    window.addEventListener("resize", () => { 
+      if (window.innerWidth > 1030) {
+        closeMenu();
+        closeAllDropdowns();
+      }
+    });
+
+    // Dark mode toggle
+    const bodyEl = document.body;
+    const modeBtns = document.querySelectorAll(".mode-toggle");
+    const stored = localStorage.getItem("compass-green-dark");
+
+    if (stored === "dark") {
+      bodyEl.classList.add("dark-mode");
+      modeBtns.forEach(btn => btn.textContent = "☀️");
+    } else {
+      bodyEl.classList.remove("dark-mode");
+      modeBtns.forEach(btn => btn.textContent = "🌙");
+    }
+
+    function toggleTheme() {
+      if (bodyEl.classList.contains("dark-mode")) {
+        bodyEl.classList.remove("dark-mode");
+        modeBtns.forEach(btn => btn.textContent = "🌙");
+        localStorage.setItem("compass-green-dark", "light");
+      } else {
+        bodyEl.classList.add("dark-mode");
+        modeBtns.forEach(btn => btn.textContent = "☀️");
+        localStorage.setItem("compass-green-dark", "dark");
+      }
+    }
+    modeBtns.forEach(btn => btn.addEventListener("click", toggleTheme));
+  })();
+</script>
+</body>
+</html>

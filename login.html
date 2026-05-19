@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Compass Housing Society | Login & Register</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Gantari Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Gantari:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* ---------- ROOT VARIABLES - Light Green Theme (SAME AS INDEX) ---------- */
+    :root {
+      --light-green: #A3E4C0;
+      --light-green-dark: #7EC8A0;
+      --light-green-soft: #D5F5E3;
+      --fresh-green: #10B981;
+      --fresh-green-dark: #0B8A5E;
+      --fresh-green-soft: #D1FAE5;
+      --pure-black: #000000;
+      --pure-white: #FFFFFF;
+      --transition-base: all 0.25s ease;
+      --error: #dc3545;
+      --success: #28a745;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Gantari', sans-serif;
+      background-color: var(--pure-white);
+      color: var(--pure-black);
+      scroll-behavior: smooth;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: url("Images/transparent-logo.jpeg");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 570px auto;
+      opacity: 0.08;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ---------- GLOBAL BUTTON STYLES (SAME AS INDEX) ---------- */
+    .btn-custom {
+      font-family: 'Gantari', sans-serif;
+      font-weight: 600;
+      border-radius: 40px;
+      transition: var(--transition-base);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 28px;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .btn-green {
+      background-color: var(--fresh-green);
+      color: var(--pure-white);
+    }
+
+    .btn-green:hover {
+      background-color: var(--fresh-green-dark);
+      transform: translateY(-2px);
+      color: var(--pure-white);
+    }
+
+    /* ----- FIXED HEADER - Light Green (SAME AS INDEX) ----- */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: var(--light-green);
+      transition: background-color 0.3s ease;
+    }
+
+    .navbar-custom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 12px 40px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: var(--pure-black);
+    }
+
+    .brand img {
+      width: 52px;
+      height: 52px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 2px solid var(--pure-black);
+      background: var(--pure-white);
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      flex: 1;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .nav-link-custom {
+      color: var(--pure-black);
+      font-weight: 600;
+      padding: 8px 0;
+      position: relative;
+      cursor: pointer;
+      font-size: 16px;
+      display: inline-block;
+    }
+
+    .nav-link-custom::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0%;
+      height: 2px;
+      background-color: var(--fresh-green);
+      transition: width 0.25s ease;
+    }
+
+    .nav-link-custom:hover::after {
+      width: 100%;
+    }
+
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-menu-custom {
+      position: absolute;
+      left: 0;
+      top: calc(100% + 8px);
+      background: var(--light-green);
+      border-radius: 16px;
+      min-width: 210px;
+      display: none;
+      padding: 8px 0;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      z-index: 110;
+    }
+
+    .dropdown-menu-custom li {
+      list-style: none;
+    }
+
+    .dropdown-menu-custom li a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 20px;
+      color: var(--pure-black);
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .dropdown-menu-custom li a i {
+      width: 20px;
+      font-size: 14px;
+      color: var(--fresh-green);
+    }
+
+    .dropdown-menu-custom li a:hover {
+      background: rgba(0, 0, 0, 0.08);
+      padding-left: 26px;
+      color: var(--fresh-green-dark);
+    }
+
+    .nav-item.dropdown.open > .dropdown-menu-custom {
+      display: block;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .btn-register {
+      background: var(--fresh-green);
+      color: var(--pure-white);
+      border: none;
+      padding: 8px 22px;
+      border-radius: 40px;
+      font-weight: 700;
+      font-family: 'Gantari', sans-serif;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .btn-register:hover {
+      background: var(--fresh-green-dark);
+      transform: scale(1.02);
+      color: var(--pure-white);
+    }
+
+    .mode-toggle {
+      background: rgba(0, 0, 0, 0.12);
+      border: none;
+      border-radius: 40px;
+      padding: 6px 14px;
+      cursor: pointer;
+      font-size: 18px;
+      color: var(--pure-black);
+      transition: 0.2s;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--pure-black);
+      font-size: 24px;
+      padding: 4px 12px;
+      border-radius: 8px;
+      color: var(--pure-black);
+      cursor: pointer;
+    }
+
+    .mobile-actions {
+      display: none;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .page-wrapper {
+      max-width: 1920px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--pure-white);
+      padding-top: 82px;
+      transition: background-color 0.3s ease;
+    }
+
+    /* Auth Section Styling */
+    .auth-section {
+      padding: 80px 20px;
+      min-height: calc(100vh - 400px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .auth-container {
+      max-width: 550px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .auth-card {
+      background: var(--pure-white);
+      border-radius: 24px;
+      padding: 40px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+      border: 1px solid var(--light-green-soft);
+    }
+
+    .auth-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .auth-header h2 {
+      color: var(--pure-black);
+      margin-bottom: 8px;
+      font-size: 32px;
+      font-weight: 700;
+    }
+
+    .auth-header p {
+      color: var(--pure-black);
+      opacity: 0.7;
+      font-size: 16px;
+    }
+
+    .auth-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 30px;
+      border-bottom: 2px solid var(--light-green-soft);
+    }
+
+    .auth-tab {
+      flex: 1;
+      padding: 12px;
+      text-align: center;
+      background: transparent;
+      border: none;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--pure-black);
+      opacity: 0.6;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Gantari', sans-serif;
+      position: relative;
+    }
+
+    .auth-tab.active {
+      color: var(--fresh-green);
+      opacity: 1;
+    }
+
+    .auth-tab.active::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--fresh-green);
+    }
+
+    .auth-form {
+      display: none;
+    }
+
+    .auth-form.active {
+      display: block;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: var(--pure-black);
+      font-size: 14px;
+    }
+
+    .input-group {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-group i:first-child {
+      position: absolute;
+      left: 14px;
+      color: var(--fresh-green);
+      font-size: 16px;
+      z-index: 2;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 12px 12px 42px;
+      border: 2px solid var(--light-green-soft);
+      border-radius: 12px;
+      font-size: 15px;
+      font-family: 'Gantari', sans-serif;
+      transition: all 0.3s ease;
+      background: var(--pure-white);
+      color: var(--pure-black);
+    }
+
+    .form-control::placeholder {
+      color: #999;
+      opacity: 1;
+    }
+
+    .form-control.error-input {
+      border-color: var(--error);
+      background-color: rgba(220, 53, 69, 0.05);
+    }
+
+    .form-control.success-input {
+      border-color: var(--success);
+      background-color: rgba(40, 167, 69, 0.05);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--fresh-green);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+    }
+
+    .password-toggle {
+      position: absolute;
+      right: 14px;
+      left: auto;
+      cursor: pointer;
+      color: #999;
+      z-index: 2;
+      font-size: 16px;
+    }
+
+    .password-toggle:hover {
+      color: var(--fresh-green);
+    }
+
+    .error-message {
+      color: var(--error);
+      font-size: 12px;
+      margin-top: 5px;
+      display: none;
+    }
+
+    .error-message.show {
+      display: block;
+    }
+
+    .form-options {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      font-size: 13px;
+    }
+
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      color: var(--pure-black);
+      font-weight: 500;
+    }
+
+    .checkbox-label input {
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .forgot-link {
+      color: var(--fresh-green);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .forgot-link:hover {
+      text-decoration: underline;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 12px;
+      background: var(--fresh-green);
+      color: var(--pure-white);
+      border: none;
+      border-radius: 40px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Gantari', sans-serif;
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-submit:hover {
+      background: var(--fresh-green-dark);
+      transform: translateY(-2px);
+      color: var(--pure-white);
+      box-shadow: 0 5px 15px rgba(16, 185, 129, 0.3);
+    }
+
+    /* FOOTER - Light Green (SAME AS INDEX) */
+    .site-footer {
+      background: var(--light-green);
+      color: var(--pure-black);
+      padding: 48px 0 24px;
+      margin-top: 40px;
+    }
+
+    .footer-content {
+      max-width: 1300px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 40px;
+      padding: 0 30px;
+    }
+
+    .footer-brand-text h3 {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: var(--pure-black);
+    }
+
+    .footer-brand-text p {
+      opacity: 0.8;
+      max-width: 280px;
+      color: var(--pure-black);
+    }
+
+    .footer-social-icons {
+      display: flex;
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .footer-social-icon {
+      background: rgba(0, 0, 0, 0.12);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.2s;
+      color: var(--pure-black);
+    }
+
+    .footer-social-icon:hover {
+      background: var(--fresh-green);
+      transform: translateY(-3px);
+      color: var(--pure-white);
+    }
+
+    .footer-column h4 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: var(--pure-black);
+    }
+
+    .footer-links {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-links li {
+      margin-bottom: 12px;
+    }
+
+    .footer-links li a {
+      color: rgba(0, 0, 0, 0.75);
+      transition: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-links li a i {
+      width: 16px;
+      font-size: 12px;
+    }
+
+    /* No hover effect for footer links (same as index) */
+    .footer-links li a:hover {
+      color: rgba(0, 0, 0, 0.75);
+      padding-left: 0;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 30px;
+      margin-top: 30px;
+      border-top: 1px solid rgba(0, 0, 0, 0.15);
+      font-size: 14px;
+      color: var(--pure-black);
+    }
+
+    .house-image-wrapper {
+      width: 100%;
+      height: 150px;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      border: 2px solid var(--fresh-green);
+    }
+    
+    .house-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    
+    .house-image:hover {
+      transform: scale(1.05);
+    }
+    
+    .house-caption {
+      margin-top: 12px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--pure-black);
+    }
+
+    .success-message {
+      position: fixed;
+      top: 100px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--fresh-green);
+      color: white;
+      padding: 14px 28px;
+      border-radius: 50px;
+      text-align: center;
+      display: none;
+      font-size: 15px;
+      font-weight: 600;
+      z-index: 10000;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+      min-width: 320px;
+      max-width: 90%;
+      animation: slideDown 0.4s ease;
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateX(-50%) translateY(-30px); }
+      to { opacity: 1; transform: translateX(-50%) translateY(0); }
+    }
+
+    /* ========== DARK MODE - SAME AS INDEX PAGE ========== */
+    body.dark-mode,
+    body.dark-mode .page-wrapper {
+      background-color: #000000 !important;
+    }
+
+    body.dark-mode header,
+    body.dark-mode .site-footer {
+      background-color: #000000 !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    body.dark-mode .brand,
+    body.dark-mode .brand span,
+    body.dark-mode .nav-link-custom,
+    body.dark-mode .mode-toggle,
+    body.dark-mode .btn-register {
+      color: #ffffff !important;
+    }
+
+    body.dark-mode .brand img {
+      border-color: #ffffff;
+    }
+
+    body.dark-mode .dropdown-menu-custom {
+      background-color: #1a1a1a !important;
+      border-color: #333333;
+    }
+
+    body.dark-mode .dropdown-menu-custom li a {
+      color: #ffffff !important;
+    }
+
+    body.dark-mode .dropdown-menu-custom li a:hover {
+      background: #2a2a2a;
+      color: var(--light-green) !important;
+    }
+
+    body.dark-mode .mode-toggle {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+    }
+
+    body.dark-mode .auth-card {
+      background: #111111 !important;
+      border-color: #2a5a3a !important;
+    }
+
+    body.dark-mode .auth-header h2 {
+      color: var(--light-green);
+    }
+
+    body.dark-mode .auth-header p {
+      color: #cccccc !important;
+    }
+
+    body.dark-mode .auth-tab {
+      color: #aaaaaa !important;
+    }
+
+    body.dark-mode .auth-tab.active {
+      color: var(--fresh-green) !important;
+    }
+
+    body.dark-mode .form-group label {
+      color: #ffffff !important;
+    }
+
+    body.dark-mode .form-control {
+      background: #1a1a1a !important;
+      border-color: #444444 !important;
+      color: #ffffff !important;
+    }
+
+    body.dark-mode .form-control::placeholder {
+      color: #aaaaaa !important;
+    }
+
+    body.dark-mode .checkbox-label {
+      color: #dddddd !important;
+    }
+
+    body.dark-mode .input-group i:first-child {
+      color: var(--light-green);
+    }
+
+    body.dark-mode .btn-submit {
+      background: var(--fresh-green);
+      color: #ffffff;
+    }
+
+    body.dark-mode .btn-submit:hover {
+      background: var(--fresh-green-dark);
+      color: #ffffff;
+    }
+
+    body.dark-mode .footer-brand-text h3,
+    body.dark-mode .footer-brand-text p,
+    body.dark-mode .footer-column h4,
+    body.dark-mode .footer-links li a,
+    body.dark-mode .footer-bottom p,
+    body.dark-mode .house-caption {
+      color: #ffffff !important;
+    }
+
+    body.dark-mode .footer-links li a {
+      color: #dddddd !important;
+    }
+
+    body.dark-mode .footer-links li a:hover {
+      color: #dddddd !important;
+      padding-left: 0 !important;
+    }
+
+    body.dark-mode .footer-social-icon {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+
+    body.dark-mode .footer-social-icon:hover {
+      background: var(--fresh-green);
+      color: #000000;
+    }
+
+    body.dark-mode .footer-bottom {
+      border-top-color: rgba(255, 255, 255, 0.15);
+    }
+
+    @media (max-width: 1030px) {
+      .navbar-custom { padding: 10px 20px; }
+      .nav-menu {
+        position: fixed;
+        top: 0;
+        right: -300px;
+        width: 280px;
+        height: 100vh;
+        background: var(--light-green);
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        padding: 80px 24px 30px;
+        transition: right 0.3s ease;
+        z-index: 1050;
+        box-shadow: -5px 0 25px rgba(0, 0, 0, 0.25);
+        gap: 16px;
+      }
+      body.dark-mode .nav-menu { background: #000000 !important; }
+      .nav-menu.nav-open { right: 0; }
+      .desktop-actions { display: none; }
+      .mobile-actions { display: flex; }
+      .menu-toggle { display: inline-flex; }
+      .dropdown-menu-custom {
+        position: static;
+        background: rgba(0, 0, 0, 0.08);
+        box-shadow: none;
+        padding-left: 20px;
+        margin-top: 8px;
+        width: 100%;
+      }
+      body.dark-mode .dropdown-menu-custom { background: #1a1a1a !important; }
+      .auth-card { padding: 25px; }
+    }
+
+    @media (max-width: 768px) {
+      .footer-content { flex-direction: column; text-align: center; }
+      .footer-social-icons { justify-content: center; }
+      .footer-brand-text p { margin: 0 auto; }
+      .footer-links li a { justify-content: center; }
+      .auth-section { padding: 40px 20px; }
+      .auth-card { padding: 20px; }
+      .success-message { top: 80px; min-width: 260px; }
+    }
+  </style>
+</head>
+<body>
+<div class="success-message" id="successMessage">
+  <i class="fas fa-check-circle" style="margin-right: 8px;"></i> <span id="successText"></span>
+</div>
+
+<div class="page-wrapper">
+  <!-- HEADER - IDENTICAL TO INDEX PAGE -->
+  <header>
+    <nav class="navbar-custom">
+      <div class="brand">
+        <img src="Images/logo.jpeg" alt="Compass Housing Logo" onerror="this.src='https://placehold.co/60x60?text=CHS'">
+        <span>Compass Housing<br> Society</span>
+      </div>
+      <div class="mobile-actions">
+        <button class="mode-toggle" id="mobileModeToggle" aria-label="Toggle theme">🌙</button>
+        <a href="login.html"><button class="btn-register" type="button">Login</button></a>
+      </div>
+      <ul class="nav-menu">
+        <li class="nav-item"><a href="index.html" class="nav-link-custom">Home1</a></li>
+        <li class="nav-item"><a href="home2.html" class="nav-link-custom">Home2</a></li>
+        <li class="nav-item dropdown">
+          <span class="nav-link-custom">About Us ▼</span>
+          <ul class="dropdown-menu-custom">
+            <li><a href="aboutus.html"><i class="fas fa-users"></i> About Us</a></li>
+            <li><a href="additionalpage.html"><i class="fas fa-exclamation-triangle"></i> 404</a></li>
+            <li><a href="pricing.html"><i class="fas fa-tag"></i> Pricing</a></li>
+            <li><a href="commingsoon.html"><i class="fas fa-hourglass-half"></i> Coming Soon</a></li>
+          </ul>
+        </li>
+        <li class="nav-item dropdown">
+          <span class="nav-link-custom">Services ▼</span>
+          <ul class="dropdown-menu-custom">
+            <li><a href="services.html"><i class="fas fa-concierge-bell"></i> Service</a></li>
+            <li><a href="servicedetails.html"><i class="fas fa-info-circle"></i> Service Details</a></li>
+          </ul>
+        </li>
+        <li class="nav-item dropdown">
+          <span class="nav-link-custom">Blog ▼</span>
+          <ul class="dropdown-menu-custom">
+            <li><a href="blog.html"><i class="fas fa-blog"></i> Blog</a></li>
+            <li><a href="blogdetails.html"><i class="fas fa-newspaper"></i> Blog Details</a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a href="contactus.html" class="nav-link-custom">Contact Us</a></li>
+      </ul>
+      <div class="nav-actions desktop-actions">
+        <button class="mode-toggle" id="desktopModeToggle" aria-label="Toggle theme">🌙</button>
+        <a href="login.html"><button class="btn-register" type="button">Login</button></a>
+      </div>
+      <button class="menu-toggle" aria-label="Menu">☰</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="auth-section">
+      <div class="auth-container">
+        <div class="auth-card">
+          <div class="auth-header">
+            <h2>Welcome to Compass</h2>
+            <p>Your journey to finding the perfect property starts here</p>
+          </div>
+          
+          <div class="auth-tabs">
+            <button class="auth-tab active" data-tab="login">Sign In</button>
+            <button class="auth-tab" data-tab="register">Create Account</button>
+          </div>
+
+          <div class="auth-form active" id="login-form">
+            <form id="loginForm">
+              <div class="form-group">
+                <label>Email Address <span style="color: var(--error);">*</span></label>
+                <div class="input-group">
+                  <input type="email" class="form-control" id="loginEmail" placeholder="sivakumar@domain_name.com" required>
+                </div>
+                <div class="error-message" id="loginEmailError">Invalid email format. Allowed: user@domain_name.com, user@domain_name.Com, user@domain_name.CoM, user@domain_name.COM. No consecutive dots (..) allowed. TLD must be .com, .in, .org, or .net only.</div>
+              </div>
+              
+              <div class="form-group">
+                <label>Password <span style="color: var(--error);">*</span></label>
+                <div class="input-group">
+                  <input type="password" class="form-control" id="loginPassword" placeholder="Enter your password (exactly 8 characters)" maxlength="8" required>
+                
+                </div>
+                <div class="error-message" id="loginPasswordError">Password must be exactly 8 characters (no spaces allowed)</div>
+              </div>
+              
+              <button type="submit" class="btn-submit"><i class="fas fa-sign-in-alt"></i> Sign In</button>
+            </form>
+          </div>
+
+          <div class="auth-form" id="register-form">
+            <form id="registerForm">
+              <div class="form-group">
+                <label>Full Name <span style="color: var(--error);">*</span></label>
+                <div class="input-group">
+                  <i class="fas fa-user"></i>
+                  <input type="text" class="form-control" id="fullName" placeholder="Enter your full name (letters only)">
+                </div>
+                <div class="error-message" id="fullNameError">Only letters allowed (no digits, no special characters)</div>
+              </div>
+              
+              <div class="form-group">
+                <label>Email Address <span style="color: var(--error);">*</span></label>
+                <div class="input-group">
+                  <i class="fas fa-envelope"></i>
+                  <input type="email" class="form-control" id="regEmail" placeholder="siva@kumar_domain_name.Com">
+                </div>
+                <div class="error-message" id="regEmailError">Invalid email format. Allowed: user@domain_name.com, user@domain_name.Com, user@domain_name.CoM, user@domain_name.COM. No consecutive dots (..) allowed. TLD must be .com, .in, .org, or .net only.</div>
+              </div>
+              
+              <div class="form-group">
+                <label>Mobile Number <span style="color: var(--error);">*</span></label>
+                <div class="input-group">
+                  <i class="fas fa-phone"></i>
+                  <input type="tel" class="form-control" id="regPhone" placeholder="10 digits starting with 6-9" maxlength="10">
+                </div>
+                <div class="error-message" id="phoneError">Must be 10 digits starting with 6,7,8, or 9 (no spaces)</div>
+              </div>
+              
+              <div class="form-group">
+                <label>Password <span style="color: var(--error);">*</span></label>
+                <div class="input-group">
+                  <i class="fas fa-lock"></i>
+                  <input type="password" class="form-control" id="regPassword" placeholder="Enter password (exactly 8 characters)" maxlength="8" required>
+                  
+                </div>
+                <div class="error-message" id="regPasswordError">Password must be exactly 8 characters (no spaces allowed)</div>
+              </div>
+              
+              <div class="form-group">
+                <label>Confirm Password <span style="color: var(--error);">*</span></label>
+                <div class="input-group">
+                  <i class="fas fa-lock"></i>
+                  <input type="password" class="form-control" id="confirmPassword" placeholder="Confirm your password" maxlength="8" required>
+                  
+                </div>
+                <div class="error-message" id="confirmPasswordError">Passwords must match and be exactly 8 characters</div>
+              </div>
+              
+              <div class="form-options">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="termsCheckbox"> I agree to the <a href="#" class="forgot-link">Terms of Service</a> and <a href="#" class="forgot-link">Privacy Policy</a> <span style="color: var(--error);">*</span>
+                </label>
+              </div>
+              <div class="error-message" id="termsError">You must agree to the terms</div>
+              
+              <button type="submit" class="btn-submit"><i class="fas fa-user-plus"></i> Create Account</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER - IDENTICAL TO INDEX PAGE -->
+  <footer class="site-footer" id="contact">
+    <div class="footer-content">
+      <div class="footer-column footer-brand-column">
+        <div class="footer-brand-text">
+          <h3>Compass Housing Society</h3>
+          <p>Your compass in real estate — guiding you to properties that feel like home.</p>
+        </div>
+        <div class="footer-social-icons">
+          <a href="https://www.facebook.com/" class="footer-social-icon"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.twitter.com/" class="footer-social-icon"><i class="fab fa-twitter"></i></a>
+          <a href="https://www.instagram.com/" class="footer-social-icon"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.linkedin.com/" class="footer-social-icon"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div class="footer-column">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+          <li><a href="aboutus.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+          <li><a href="services.html"><i class="fas fa-chevron-right"></i> Services</a></li>
+          <li><a href="contactus.html"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Our Services</h4>
+        <ul class="footer-links">
+          <li><a href="servicedetails.html"><i class="fas fa-home"></i> Residential Sales</a></li>
+          <li><a href="servicedetails.html"><i class="fas fa-building"></i> Commercial Leasing</a></li>
+          <li><a href="servicedetails.html"><i class="fas fa-chart-line"></i> Investment Properties</a></li>
+          <li><a href="servicedetails.html"><i class="fas fa-search-dollar"></i> Property Valuation</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <div class="house-image-wrapper">
+          <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=400&h=300&fit=crop" alt="Modern Dream Home" class="house-image">
+        </div>
+        <p class="house-caption">Find Your Dream Home Today</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© Copyright Compass Housing Society 2025. All rights reserved.</p>
+    </div>
+  </footer>
+</div>
+
+<script>
+  (function() {
+    // Mobile menu toggle
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navMenu = document.querySelector(".nav-menu");
+    function closeMenu() { if (navMenu) navMenu.classList.remove("nav-open"); }
+    if (menuToggle && navMenu) {
+      menuToggle.addEventListener("click", (e) => { e.stopPropagation(); navMenu.classList.toggle("nav-open"); });
+      document.addEventListener('click', function(event) { if (window.innerWidth <= 1030 && navMenu.classList.contains('nav-open') && !navMenu.contains(event.target) && !menuToggle.contains(event.target)) closeMenu(); });
+    }
+    
+    // Dropdown behavior - close when clicking outside
+    const dropdownTriggers = document.querySelectorAll(".nav-item.dropdown > .nav-link-custom");
+    
+    function closeAllDropdowns() {
+      document.querySelectorAll(".nav-item.dropdown.open").forEach(item => {
+        item.classList.remove("open");
+      });
+    }
+    
+    dropdownTriggers.forEach(trigger => {
+      trigger.addEventListener("click", function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        const parentLi = this.parentElement;
+        const isCurrentlyOpen = parentLi.classList.contains("open");
+        closeAllDropdowns();
+        if (!isCurrentlyOpen) {
+          parentLi.classList.add("open");
+        }
+      });
+    });
+    
+    document.addEventListener("click", function(event) {
+      let isClickInsideDropdown = false;
+      const dropdownItems = document.querySelectorAll(".nav-item.dropdown");
+      dropdownItems.forEach(dropdown => {
+        if (dropdown.contains(event.target)) {
+          isClickInsideDropdown = true;
+        }
+      });
+      if (!isClickInsideDropdown) {
+        closeAllDropdowns();
+      }
+    });
+    
+    document.addEventListener("keydown", function(event) {
+      if (event.key === "Escape") {
+        closeAllDropdowns();
+        closeMenu();
+      }
+    });
+    
+    // Dark mode toggle (using same storage key as index - compass-green-dark)
+    const bodyEl = document.body;
+    const modeBtns = document.querySelectorAll(".mode-toggle");
+    const stored = localStorage.getItem("compass-green-dark");
+    if (stored === "dark") { bodyEl.classList.add("dark-mode"); modeBtns.forEach(btn => btn.textContent = "☀️"); } else { bodyEl.classList.remove("dark-mode"); modeBtns.forEach(btn => btn.textContent = "🌙"); }
+    function toggleTheme() { if (bodyEl.classList.contains("dark-mode")) { bodyEl.classList.remove("dark-mode"); modeBtns.forEach(btn => btn.textContent = "🌙"); localStorage.setItem("compass-green-dark", "light"); } else { bodyEl.classList.add("dark-mode"); modeBtns.forEach(btn => btn.textContent = "☀️"); localStorage.setItem("compass-green-dark", "dark"); } }
+    modeBtns.forEach(btn => btn.addEventListener("click", toggleTheme));
+
+    // Auth tab switching
+    const tabs = document.querySelectorAll('.auth-tab');
+    const forms = document.querySelectorAll('.auth-form');
+    tabs.forEach(tab => { tab.addEventListener('click', () => { const tabId = tab.getAttribute('data-tab'); tabs.forEach(t => t.classList.remove('active')); tab.classList.add('active'); forms.forEach(form => form.classList.remove('active')); document.getElementById(`${tabId}-form`).classList.add('active'); }); });
+
+    // Success message helper
+    const successMessage = document.getElementById("successMessage");
+    const successText = document.getElementById("successText");
+    function showSuccessMsg(message) { successText.innerHTML = message; successMessage.style.display = "block"; setTimeout(() => { successMessage.style.display = "none"; }, 3000); }
+
+    // ----- STRICT EMAIL VALIDATION (same as contact page) -----
+    function isValidEmail(email) {
+      if (!email || email.trim() !== email) return false;
+      const emailStr = email.trim();
+      if (emailStr.includes('..')) return false;
+      const atIndex = emailStr.lastIndexOf('@');
+      if (atIndex === -1 || atIndex === 0 || atIndex === emailStr.length - 1) return false;
+      const localPart = emailStr.substring(0, atIndex);
+      const domainPart = emailStr.substring(atIndex + 1);
+      if (localPart.length === 0 || domainPart.length === 0) return false;
+      if (localPart.startsWith('.') || localPart.endsWith('.')) return false;
+      const localRegex = /^[a-zA-Z0-9][a-zA-Z0-9._%+-]*[a-zA-Z0-9]$|^[a-zA-Z0-9]$/;
+      if (!localRegex.test(localPart)) return false;
+      if (domainPart.includes('..')) return false;
+      if (domainPart.startsWith('.') || domainPart.endsWith('.')) return false;
+      const domainLabels = domainPart.split('.');
+      if (domainLabels.length < 2) return false;
+      const tld = domainLabels[domainLabels.length - 1].toLowerCase();
+      if (!['com', 'in', 'org', 'net'].includes(tld)) return false;
+      for (let i = 0; i < domainLabels.length - 1; i++) {
+        const label = domainLabels[i];
+        if (label.length === 0) return false;
+        const labelRegex = /^[a-zA-Z0-9][a-zA-Z0-9_-]*[a-zA-Z0-9]$|^[a-zA-Z0-9]$/;
+        if (!labelRegex.test(label)) return false;
+      }
+      const tldRegex = /^[a-zA-Z]+$/;
+      if (!tldRegex.test(domainLabels[domainLabels.length - 1])) return false;
+      return true;
+    }
+
+    function validateMobile(mobile) { const mobileRegex = /^[6-9]\d{9}$/; return mobileRegex.test(mobile) && !mobile.includes(' '); }
+    function validatePassword(pwd) { return pwd.length === 8 && !pwd.includes(' ') && !pwd.startsWith(' '); }
+    function validateFullName(name) { const nameRegex = /^[A-Za-z]+(?: [A-Za-z]+)*$/; return nameRegex.test(name) && !name.startsWith(' ') && name.trim().length > 0; }
+    function showError(input, errEl, msg) { input.classList.add('error-input'); input.classList.remove('success-input'); errEl.textContent = msg; errEl.classList.add('show'); }
+    function showSuccess(input, errEl) { input.classList.add('success-input'); input.classList.remove('error-input'); errEl.classList.remove('show'); }
+    function resetError(input, errEl) { input.classList.remove('error-input', 'success-input'); errEl.classList.remove('show'); }
+
+    // Login validation
+    const loginEmail = document.getElementById('loginEmail');
+    const loginPassword = document.getElementById('loginPassword');
+    const loginEmailErr = document.getElementById('loginEmailError');
+    const loginPassErr = document.getElementById('loginPasswordError');
+    const loginPassToggle = document.getElementById('loginPasswordToggle');
+
+    function validateLoginEmail() { const val = loginEmail.value; if (!val) { showError(loginEmail, loginEmailErr, 'Email is required'); return false; } if (isValidEmail(val)) { showSuccess(loginEmail, loginEmailErr); return true; } showError(loginEmail, loginEmailErr, 'Invalid email format. Allowed: user@domain_name.com, user@domain_name.Com, user@domain_name.CoM, user@domain_name.COM. No consecutive dots (..) allowed.'); return false; }
+    function validateLoginPass() { const val = loginPassword.value; if (!val) { showError(loginPassword, loginPassErr, 'Password is required'); return false; } if (validatePassword(val)) { showSuccess(loginPassword, loginPassErr); return true; } showError(loginPassword, loginPassErr, 'Password must be exactly 8 characters (no spaces)'); return false; }
+    loginEmail?.addEventListener('input', () => loginEmail.value ? validateLoginEmail() : resetError(loginEmail, loginEmailErr));
+    loginPassword?.addEventListener('input', () => loginPassword.value ? (loginPassword.value.length === 8 && !loginPassword.value.includes(' ') ? showSuccess(loginPassword, loginPassErr) : showError(loginPassword, loginPassErr, `Exactly 8 chars (${loginPassword.value.length}/8)`)) : resetError(loginPassword, loginPassErr));
+    loginPassToggle?.addEventListener('click', () => { const t = loginPassword.getAttribute('type') === 'password' ? 'text' : 'password'; loginPassword.setAttribute('type', t); loginPassToggle.classList.toggle('fa-eye-slash'); });
+
+    // Register validation
+    const fullName = document.getElementById('fullName');
+    const regEmail = document.getElementById('regEmail');
+    const regPhone = document.getElementById('regPhone');
+    const regPass = document.getElementById('regPassword');
+    const confirmPass = document.getElementById('confirmPassword');
+    const termsCheck = document.getElementById('termsCheckbox');
+    const fullNameErr = document.getElementById('fullNameError');
+    const regEmailErr = document.getElementById('regEmailError');
+    const phoneErr = document.getElementById('phoneError');
+    const regPassErr = document.getElementById('regPasswordError');
+    const confirmErr = document.getElementById('confirmPasswordError');
+    const termsErr = document.getElementById('termsError');
+    const regPassToggle = document.getElementById('regPasswordToggle');
+    const confirmToggle = document.getElementById('confirmPasswordToggle');
+
+    function validateFullNameField() { const val = fullName.value; if (!val) { showError(fullName, fullNameErr, 'Full name is required'); return false; } if (validateFullName(val)) { showSuccess(fullName, fullNameErr); return true; } showError(fullName, fullNameErr, 'Only letters and single spaces allowed'); return false; }
+    function validateRegEmailField() { const val = regEmail.value; if (!val) { showError(regEmail, regEmailErr, 'Email is required'); return false; } if (isValidEmail(val)) { showSuccess(regEmail, regEmailErr); return true; } showError(regEmail, regEmailErr, 'Invalid email format. Allowed: user@domain_name.com, user@domain_name.Com, user@domain_name.CoM, user@domain_name.COM. No consecutive dots (..) allowed.'); return false; }
+    function validatePhoneField() { const val = regPhone.value; if (!val) { showError(regPhone, phoneErr, 'Mobile number is required'); return false; } if (validateMobile(val)) { showSuccess(regPhone, phoneErr); return true; } showError(regPhone, phoneErr, 'Must be 10 digits starting with 6,7,8, or 9'); return false; }
+    function validateRegPassField() { const val = regPass.value; if (!val) { showError(regPass, regPassErr, 'Password is required'); return false; } if (validatePassword(val)) { showSuccess(regPass, regPassErr); return true; } showError(regPass, regPassErr, 'Password must be exactly 8 characters (no spaces)'); return false; }
+    function validateConfirmField() { const val = confirmPass.value; if (!val) { showError(confirmPass, confirmErr, 'Please confirm your password'); return false; } if (val === regPass.value && validatePassword(val)) { showSuccess(confirmPass, confirmErr); return true; } showError(confirmPass, confirmErr, 'Passwords must match and be exactly 8 characters'); return false; }
+    function validateTermsField() { if (termsCheck.checked) { termsErr.classList.remove('show'); return true; } termsErr.classList.add('show'); return false; }
+
+    fullName?.addEventListener('input', function() { this.value = this.value.replace(/[^A-Za-z\s]/g, '').replace(/\s+/g, ' ').trimStart(); if (this.value) validateFullNameField(); else resetError(this, fullNameErr); });
+    regEmail?.addEventListener('input', function() { this.value = this.value.replace(/\s/g, ''); if (this.value) validateRegEmailField(); else resetError(this, regEmailErr); });
+    regPhone?.addEventListener('input', function() { this.value = this.value.replace(/[^0-9]/g, '').slice(0,10); if (this.value) validatePhoneField(); else resetError(this, phoneErr); });
+    regPass?.addEventListener('input', function() { this.value = this.value.replace(/\s/g, ''); if (this.value) { if (this.value.length === 8) showSuccess(this, regPassErr); else showError(this, regPassErr, `Exactly 8 chars (${this.value.length}/8)`); if (confirmPass.value) validateConfirmField(); } else resetError(this, regPassErr); });
+    confirmPass?.addEventListener('input', function() { this.value = this.value.replace(/\s/g, ''); if (this.value) validateConfirmField(); else resetError(this, confirmErr); });
+    termsCheck?.addEventListener('change', validateTermsField);
+    regPassToggle?.addEventListener('click', () => { const t = regPass.getAttribute('type') === 'password' ? 'text' : 'password'; regPass.setAttribute('type', t); regPassToggle.classList.toggle('fa-eye-slash'); });
+    confirmToggle?.addEventListener('click', () => { const t = confirmPass.getAttribute('type') === 'password' ? 'text' : 'password'; confirmPass.setAttribute('type', t); confirmToggle.classList.toggle('fa-eye-slash'); });
+
+    // Form submits
+    document.getElementById('loginForm')?.addEventListener('submit', (e) => { e.preventDefault(); if (validateLoginEmail() && validateLoginPass()) { showSuccessMsg("✓ Login successful! Welcome back."); e.target.reset(); resetError(loginEmail, loginEmailErr); resetError(loginPassword, loginPassErr); } });
+    document.getElementById('registerForm')?.addEventListener('submit', (e) => { e.preventDefault(); let valid = true; if (!validateFullNameField()) valid = false; if (!validateRegEmailField()) valid = false; if (!validatePhoneField()) valid = false; if (!validateRegPassField()) valid = false; if (!validateConfirmField()) valid = false; if (!validateTermsField()) valid = false; if (valid) { showSuccessMsg("✓ Registration successful! Please login."); e.target.reset(); setTimeout(() => document.querySelector('.auth-tab[data-tab="login"]').click(), 1500); } });
+  })();
+</script>
+</body>
+</html>
